@@ -45,8 +45,9 @@ const account = privateKeyToAccount(privateKey);
 
 // Wrapped axios auto-handles 402 responses: signs EIP-3009, re-POSTs with
 // PAYMENT-SIGNATURE header, surfaces the paid response to the caller.
+// The user agent identifies this quickstart in CRYPTYX's request log (a client class, nothing about you or your wallet).
 const api = wrapAxiosWithPaymentFromConfig(
-  axios.create(),
+  axios.create({ headers: { 'User-Agent': 'cryptyx-x402-client/0.2.1 (cryptyx-x402 example; node)' } }),
   { schemes: [{ network: 'eip155:*', client: new ExactEvmScheme(account) }] },
 );
 

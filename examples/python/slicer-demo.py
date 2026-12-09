@@ -32,6 +32,9 @@ from eth_account import Account
 from eth_account.messages import encode_typed_data
 
 ORIGIN = "https://cryptyx.ai"
+# Identifies this quickstart in CRYPTYX's request log (a client class, nothing about you or your wallet).
+USER_AGENT = "cryptyx-x402-client/0.2.1 (cryptyx-x402 example; python)"
+HEADERS = {"User-Agent": USER_AGENT}
 ENDPOINT = f"{ORIGIN}/api/metrics/slicer"
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 CHAIN_ID = 8453  # Base mainnet
@@ -100,12 +103,15 @@ def sign_x402_payment(private_key: str, challenge: dict) -> str:
 
     signed = Account.sign_message(encode_typed_data(full_message=typed_data), private_key=private_key)
 
+    # x402 v2 payload: echo the resource and the exact `accepts` entry you signed for as `accepted`.
+    # Without `accepted` the server matches no payment option and answers 402 again (nothing is charged).
     payload = {
         "x402Version": challenge["x402Version"],
-        "scheme":      accepts["scheme"],
-        "network":     accepts["network"],
+        "resource":    challenge.get("resource"),
+        "accepted":    accepts,
         "payload": {
-            "signature":    signed.signature.hex(),
+            # hexbytes >= 1.0 (eth-account >= 0.13) drops the 0x prefix from .hex(); the facilitator needs it.
+            "signature":    "0x" + signed.signature.hex().removeprefix("0x"),
             "authorization": {
                 "from":        account.address,
                 "to":          accepts["payTo"],
@@ -142,7 +148,7 @@ def main() -> int:
     print(f"Body:           {json.dumps(body)}\n")
 
     # Step 1: Hit the endpoint without payment, get the 402 challenge
-    r1 = requests.post(ENDPOINT, json=body, timeout=15)
+    r1 = requests.post(ENDPOINT, json=body, headers=HEADERS, timeout=15)
     if r1.status_code != 402:
         print(f"Unexpected status {r1.status_code}: {r1.text[:400]}", file=sys.stderr)
         return 2
@@ -160,7 +166,7 @@ def main() -> int:
     r2 = requests.post(
         ENDPOINT,
         json=body,
-        headers={"PAYMENT-SIGNATURE": payment_signature},
+        headers={**HEADERS, "PAYMENT-SIGNATURE": payment_signature},
         timeout=30,
     )
     if r2.status_code != 200:

@@ -16,7 +16,7 @@ Usage:
 
 Flags:
     --asset BTC            Asset symbol (default: BTC)
-    --metric TR_ROC_180D   Metric id (default: TR_ROC_180D — 180d momentum)
+    --metric TR_RET_7D     Reading id (default: TR_RET_7D — 7-day return)
     --threshold 1.5        Z-score threshold (default: 1.5)
     --operator gt          gt | lt | gte | lte | abs_gt (default: gt)
 """
@@ -128,7 +128,7 @@ def sign_x402_payment(private_key: str, challenge: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--asset", default="BTC")
-    parser.add_argument("--metric", default="TR_ROC_180D")
+    parser.add_argument("--metric", default="TR_RET_7D")
     parser.add_argument("--threshold", type=float, default=1.5)
     parser.add_argument("--operator", default="gt", choices=["gt", "lt", "gte", "lte", "abs_gt"])
     args = parser.parse_args()

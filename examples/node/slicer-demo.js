@@ -9,7 +9,7 @@
  * Usage:
  *   export WALLET_PRIVATE_KEY=0x...
  *   npm install
- *   node slicer-demo.js [--asset BTC] [--metric TR_ROC_180D] [--threshold 1.5] [--operator gt]
+ *   node slicer-demo.js [--asset BTC] [--metric TR_RET_7D] [--threshold 1.5] [--operator gt]
  */
 
 import axios from 'axios';
@@ -31,7 +31,7 @@ const args = Object.fromEntries(
   }, []),
 );
 const asset = args.asset || 'BTC';
-const metric = args.metric || 'TR_ROC_180D';
+const metric = args.metric || 'TR_RET_7D';
 const threshold = Number(args.threshold ?? 1.5);
 const operator = args.operator || 'gt';
 

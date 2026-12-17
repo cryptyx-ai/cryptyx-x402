@@ -1,16 +1,20 @@
 {
   "name": "cryptyx-x402-node-examples",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "catalog": "node catalog-browse.js",
-    "slicer": "node slicer-demo.js"
+    "slicer": "node slicer-demo.js",
+    "test": "node --test test/args.test.js test/guard.test.js"
   },
   "dependencies": {
-    "@x402/axios": "^2.28.0",
-    "@x402/evm": "^2.28.0",
-    "axios": "^1.7.0",
-    "viem": "^2.21.0"
+    "@x402/axios": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "axios": "1.21.1",
+    "viem": "2.58.10"
   }
 }

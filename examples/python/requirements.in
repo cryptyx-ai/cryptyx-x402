@@ -1,0 +1,4 @@
+# Direct dependencies, pinned exactly. requirements.txt is the hashed lock built from this file:
+#   uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes -o requirements.txt
+requests==2.34.2
+eth-account==0.14.0
